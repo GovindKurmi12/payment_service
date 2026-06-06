@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: rate-limiter-service
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 60000ms
+
+server:
+  port: 0  # Use random port for testing
+
+logging:
+  level:
+    com.gk.ratelimiterservice: DEBUG
+    org.springframework: WARN
+    org.hibernate: WARN
+

@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://json.schemastore.org/spring-boot-configuration-properties.json
+spring:
+  application:
+    name: rate-limiter-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/payment_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+    show-sql: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 6000ms
+  cache:
+    type: redis
+server:
+  port: 8082
