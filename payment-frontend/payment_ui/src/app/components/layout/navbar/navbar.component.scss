@@ -1,0 +1,66 @@
+.navbar-container {
+  display: flex;
+  align-items: center;
+  padding: 0 16px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+
+    .app-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button[mat-button] {
+      color: white !important;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 500;
+
+      &.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+      }
+
+      mat-icon {
+        margin-right: 4px;
+      }
+    }
+  }
+}
+
+.user-menu {
+  button {
+    min-width: 200px;
+
+    mat-icon {
+      margin-right: 12px;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    .navbar-actions {
+      button[mat-button] span {
+        display: none;
+      }
+    }
+  }
+}

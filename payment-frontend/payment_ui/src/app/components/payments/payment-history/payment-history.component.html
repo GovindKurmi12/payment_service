@@ -1,0 +1,147 @@
+<div class="payment-history-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>Payment History</mat-card-title>
+      <mat-card-subtitle>View and manage your transactions</mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <!-- Filters -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <form [formGroup]="filterForm" class="filters-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+              {{ status.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Min Amount</mat-label>
+          <input matInput type="number" formControlName="minAmount" placeholder="0.00">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Max Amount</mat-label>
+          <input matInput type="number" formControlName="maxAmount" placeholder="0.00">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>From Date</mat-label>
+          <input matInput [matDatepicker]="fromDatePicker" formControlName="fromDate">
+          <mat-datepicker-toggle matSuffix [for]="fromDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #fromDatePicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>To Date</mat-label>
+          <input matInput [matDatepicker]="toDatePicker" formControlName="toDate">
+          <mat-datepicker-toggle matSuffix [for]="toDatePicker"></mat-datepicker-toggle>
+          <mat-datepicker #toDatePicker></mat-datepicker>
+        </mat-form-field>
+
+        <button type="button" mat-raised-button color="accent" (click)="reset()">
+          <mat-icon>refresh</mat-icon>
+          Reset Filters
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Transactions Table -->
+  <mat-card class="transactions-card">
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="payments" class="transactions-table">
+          <!-- Date Column -->
+          <ng-container matColumnDef="date">
+            <th mat-header-cell>Date</th>
+            <td mat-cell *matCellDef="let element">{{ element.createdAt | date: 'short' }}</td>
+          </ng-container>
+
+          <!-- Transaction ID Column -->
+          <ng-container matColumnDef="id">
+            <th mat-header-cell>Transaction ID</th>
+            <td mat-cell *matCellDef="let element">
+              <span class="transaction-id">{{ element.transactionId | slice:0:15 }}...</span>
+            </td>
+          </ng-container>
+
+          <!-- Recipient Column -->
+          <ng-container matColumnDef="recipient">
+            <th mat-header-cell>Recipient</th>
+            <td mat-cell *matCellDef="let element">{{ element.recipientAccount }}</td>
+          </ng-container>
+
+          <!-- Amount Column -->
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell>Amount</th>
+            <td mat-cell *matCellDef="let element">{{ element.amount | currency }}</td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell>Status</th>
+            <td mat-cell *matCellDef="let element">
+              <span class="status-badge" [ngClass]="getStatusClass(element.status)">
+                {{ element.status }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell>Actions</th>
+            <td mat-cell *matCellDef="let element">
+              <button mat-icon-button matTooltip="View Details" (click)="viewDetails(element)">
+                <mat-icon>info</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                matTooltip="Retry"
+                (click)="retryPayment(element)"
+                [disabled]="element.status !== 'FAILED'"
+              >
+                <mat-icon>refresh</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                matTooltip="Refund"
+                (click)="refundPayment(element)"
+                [disabled]="element.status !== 'COMPLETED'"
+              >
+                <mat-icon>undo</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" [ngClass]="getStatusClass(row.status)"></tr>
+        </table>
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="loading-state">
+          <mat-spinner diameter="40"></mat-spinner>
+          <p>Loading payments...</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!isLoading && payments.length === 0" class="empty-state">
+          <mat-icon>inbox</mat-icon>
+          <p>No transactions found</p>
+        </div>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator
+        [length]="totalCount"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[5, 10, 25, 50]"
+        (page)="onPageChange($event)"
+      ></mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

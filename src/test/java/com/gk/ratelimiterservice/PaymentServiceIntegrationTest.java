@@ -4,7 +4,6 @@ import com.gk.ratelimiterservice.dto.PaymentRequest;
 import com.gk.ratelimiterservice.entity.PaymentStatus;
 import com.gk.ratelimiterservice.repository.PaymentRepository;
 import com.gk.ratelimiterservice.service.PaymentService;
-import com.gk.ratelimiterservice.service.RateLimiterService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,15 +24,11 @@ public class PaymentServiceIntegrationTest {
     @Autowired
     private PaymentRepository paymentRepository;
 
-    @Autowired
-    private RateLimiterService rateLimiterService;
-
     private PaymentRequest paymentRequest;
 
     @BeforeEach
     public void setUp() {
         paymentRepository.deleteAll();
-        rateLimiterService.resetRateLimit("test-user-1");
 
         paymentRequest = PaymentRequest.builder()
                 .transactionId("TXN-TEST-001")

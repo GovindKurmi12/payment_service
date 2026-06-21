@@ -1,0 +1,136 @@
+<div class="send-payment-container">
+  <mat-card class="payment-card">
+    <mat-card-header>
+      <div mat-card-avatar class="header-avatar">
+        <mat-icon>send</mat-icon>
+      </div>
+      <mat-card-title>Send Payment</mat-card-title>
+      <mat-card-subtitle>Transfer funds securely</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+        <!-- Account Section -->
+        <div class="form-section">
+          <h3>From Account</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Your Account Number</mat-label>
+            <input matInput formControlName="accountNumber" placeholder="Enter your account number">
+            <mat-error *ngIf="hasError('accountNumber', 'required')">Account number is required</mat-error>
+          </mat-form-field>
+
+          <div class="balance-check">
+            <button type="button" mat-raised-button color="accent" (click)="checkBalance()" [disabled]="!paymentForm.get('accountNumber')?.value">
+              <mat-icon>account_balance_wallet</mat-icon>
+              Check Balance
+            </button>
+            <span *ngIf="accountBalance > 0" class="balance-display">
+              Available: {{ accountBalance | currency }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Recipient Section -->
+        <div class="form-section">
+          <h3>To Account</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Recipient Account</mat-label>
+            <input matInput formControlName="recipientAccount" placeholder="Enter recipient account number">
+            <mat-error *ngIf="hasError('recipientAccount', 'required')">Recipient account is required</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Amount Section -->
+        <div class="form-section">
+          <h3>Amount & Description</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Amount</mat-label>
+            <input matInput type="number" formControlName="amount" placeholder="0.00" step="0.01">
+            <mat-icon matSuffix>attach_money</mat-icon>
+            <mat-error *ngIf="hasError('amount', 'required')">Amount is required</mat-error>
+            <mat-error *ngIf="hasError('amount', 'min')">Amount must be greater than 0</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Description (Optional)</mat-label>
+            <textarea matInput formControlName="description" rows="3" placeholder="Add a note..."></textarea>
+          </mat-form-field>
+        </div>
+
+        <!-- Payment Method Section -->
+        <div class="form-section">
+          <h3>Payment Method</h3>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Choose Method</mat-label>
+            <mat-select formControlName="paymentMethod">
+              <mat-option *ngFor="let method of paymentMethods" [value]="method.value">
+                {{ method.label }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- Advanced Options -->
+        <div class="advanced-options">
+          <button type="button" mat-stroked-button (click)="toggleAdvanced()">
+            {{ showAdvanced ? 'Hide' : 'Show' }} Advanced Options
+            <mat-icon>{{ showAdvanced ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+        </div>
+
+        <ng-container *ngIf="showAdvanced">
+          <div class="form-section advanced">
+            <h3>Additional Options</h3>
+            <!-- Add more fields here as needed -->
+            <p style="color: #999; font-size: 12px;">More options coming soon...</p>
+          </div>
+        </ng-container>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="isLoading || paymentForm.invalid"
+            class="submit-button"
+          >
+            <mat-icon *ngIf="!isLoading">send</mat-icon>
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            {{ isLoading ? 'Processing...' : 'Send Payment' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Payment Info Card -->
+  <mat-card class="info-card">
+    <mat-card-header>
+      <mat-card-title>Payment Information</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="info-item">
+        <mat-icon>lock</mat-icon>
+        <div>
+          <strong>Secure Transfer</strong>
+          <p>Your payment is protected with bank-level encryption</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <mat-icon>schedule</mat-icon>
+        <div>
+          <strong>Instant Processing</strong>
+          <p>Most transfers complete within minutes</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <mat-icon>receipt</mat-icon>
+        <div>
+          <strong>Transaction Confirmation</strong>
+          <p>You'll receive a confirmation immediately</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

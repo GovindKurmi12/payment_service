@@ -6,12 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * Audit trail for all payment status changes and modifications
- */
 @Entity
 @Table(name = "payment_audits")
 @Data

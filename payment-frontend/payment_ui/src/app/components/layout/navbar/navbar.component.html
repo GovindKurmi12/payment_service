@@ -1,0 +1,60 @@
+<mat-toolbar color="primary" class="navbar-container">
+  <div class="navbar-brand">
+    <button mat-icon-button [matMenuTriggerFor]="mainMenu" matTooltip="Menu">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="app-title">💳 PaymentHub</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="navbar-actions">
+    <button mat-button routerLink="/dashboard" routerLinkActive="active">
+      <mat-icon>dashboard</mat-icon>
+      <span>Dashboard</span>
+    </button>
+    <button mat-button routerLink="/payments/history" routerLinkActive="active">
+      <mat-icon>history</mat-icon>
+      <span>History</span>
+    </button>
+    <button mat-button routerLink="/analytics" routerLinkActive="active">
+      <mat-icon>analytics</mat-icon>
+      <span>Analytics</span>
+    </button>
+
+    <button mat-icon-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+  </div>
+</mat-toolbar>
+
+<mat-menu #mainMenu="matMenu" class="main-menu">
+  <button mat-menu-item routerLink="/dashboard">
+    <mat-icon>dashboard</mat-icon>
+    <span>Dashboard</span>
+  </button>
+  <button mat-menu-item routerLink="/payments/send">
+    <mat-icon>send</mat-icon>
+    <span>Send Payment</span>
+  </button>
+  <button mat-menu-item routerLink="/account/balance">
+    <mat-icon>account_balance</mat-icon>
+    <span>Balance</span>
+  </button>
+</mat-menu>
+
+<mat-menu #userMenu="matMenu" class="user-menu">
+  <button mat-menu-item routerLink="/profile">
+    <mat-icon>person</mat-icon>
+    <span>Profile</span>
+  </button>
+  <button mat-menu-item>
+    <mat-icon>settings</mat-icon>
+    <span>Settings</span>
+  </button>
+  <mat-divider></mat-divider>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Logout</span>
+  </button>
+</mat-menu>

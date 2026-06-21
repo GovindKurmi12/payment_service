@@ -5,6 +5,7 @@ import com.gk.ratelimiterservice.dto.UserResponse;
 import com.gk.ratelimiterservice.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -51,6 +52,7 @@ public class UserController {
     }
 
     @GetMapping("/all")
+    @Cacheable(value = "users", key = "'allUsers'")
     public ResponseEntity<List<UserResponse>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }

@@ -4,8 +4,6 @@ import com.gk.ratelimiterservice.dto.*;
 import com.gk.ratelimiterservice.entity.PaymentAudit;
 import com.gk.ratelimiterservice.service.PaymentService;
 import com.gk.ratelimiterservice.service.PaymentSummary;
-import com.gk.ratelimiterservice.service.RateLimitInfo;
-import com.gk.ratelimiterservice.service.RateLimiterService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -24,11 +22,9 @@ import java.util.Map;
 public class PaymentController {
 
     private final PaymentService paymentService;
-    private final RateLimiterService rateLimiterService;
 
-    public PaymentController(PaymentService paymentService, RateLimiterService rateLimiterService) {
+    public PaymentController(PaymentService paymentService) {
         this.paymentService = paymentService;
-        this.rateLimiterService = rateLimiterService;
     }
 
     @PostMapping
@@ -199,33 +195,6 @@ public class PaymentController {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("success", false);
             errorResponse.put("message", "Error retrieving payment summary");
-
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
-        }
-    }
-
-    /**
-     * Get rate limit information for a user
-     * GET /api/v1/payments/rate-limit/{userId}
-     */
-    @GetMapping("/rate-limit/{userId}")
-    public ResponseEntity<Map<String, Object>> getRateLimitInfo(@PathVariable String userId) {
-        log.info("Request to get rate limit info for user: {}", userId);
-
-        try {
-            RateLimitInfo info = rateLimiterService.getRateLimitInfo(userId);
-
-            Map<String, Object> response = new HashMap<>();
-            response.put("success", true);
-            response.put("data", info);
-
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            log.error("Error getting rate limit info: ", e);
-
-            Map<String, Object> errorResponse = new HashMap<>();
-            errorResponse.put("success", false);
-            errorResponse.put("message", "Error retrieving rate limit info");
 
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
         }

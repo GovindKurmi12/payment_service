@@ -22,7 +22,6 @@ public class PaymentService {
     private final PartialRefundRepository partialRefundRepository;
     private final PaymentRetryRepository paymentRetryRepository;
     private final PaymentWebhookRepository webhookRepository;
-    private final RateLimiterService rateLimiterService;
     private final NotificationService notificationService;
     private final WebhookService webhookService;
 
@@ -31,7 +30,6 @@ public class PaymentService {
                          PartialRefundRepository partialRefundRepository,
                          PaymentRetryRepository paymentRetryRepository,
                          PaymentWebhookRepository webhookRepository,
-                         RateLimiterService rateLimiterService,
                          NotificationService notificationService,
                          WebhookService webhookService) {
         this.paymentRepository = paymentRepository;
@@ -39,7 +37,6 @@ public class PaymentService {
         this.partialRefundRepository = partialRefundRepository;
         this.paymentRetryRepository = paymentRetryRepository;
         this.webhookRepository = webhookRepository;
-        this.rateLimiterService = rateLimiterService;
         this.notificationService = notificationService;
         this.webhookService = webhookService;
     }
@@ -57,12 +54,6 @@ public class PaymentService {
 
         // Validate payment request before consuming a rate-limit token.
         validatePaymentRequest(paymentRequest);
-
-        // Check rate limit for the user
-        if (!rateLimiterService.allowRequest(paymentRequest.getUserId())) {
-            log.warn("Rate limit exceeded for user: {}", paymentRequest.getUserId());
-            throw new IllegalArgumentException("Rate limit exceeded. Maximum 4 requests per minute allowed.");
-        }
 
         // Check if transaction already exists
         if (paymentRepository.findByTransactionId(paymentRequest.getTransactionId()).isPresent()) {

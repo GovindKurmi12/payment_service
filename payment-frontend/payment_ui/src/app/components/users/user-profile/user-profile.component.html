@@ -1,0 +1,156 @@
+<div class="profile-container">
+  <mat-card class="profile-header">
+    <mat-card-header>
+      <div class="profile-avatar">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <div class="profile-info">
+        <mat-card-title>{{ userProfile?.name || 'User Profile' }}</mat-card-title>
+        <mat-card-subtitle>{{ userProfile?.email || 'Loading...' }}</mat-card-subtitle>
+      </div>
+      <div class="profile-actions">
+        <button mat-raised-button color="primary" (click)="toggleEdit()">
+          <mat-icon>{{ isEditing ? 'close' : 'edit' }}</mat-icon>
+          {{ isEditing ? 'Cancel' : 'Edit Profile' }}
+        </button>
+      </div>
+    </mat-card-header>
+  </mat-card>
+
+  <!-- Edit Form -->
+  <mat-card *ngIf="isEditing" class="edit-form-card">
+    <mat-card-header>
+      <mat-card-title>Edit Profile</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="profileForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>User ID</mat-label>
+          <input matInput formControlName="userId" [disabled]="true">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name">
+          <mat-error *ngIf="profileForm.get('name')?.hasError('required')">
+            Name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email">
+          <mat-error *ngIf="profileForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="profileForm.get('email')?.hasError('email')">
+            Please enter a valid email
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Phone (Optional)</mat-label>
+          <input matInput formControlName="phone">
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button type="button" mat-raised-button color="primary" (click)="saveProfile()">
+            <mat-icon>save</mat-icon>
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Profile Details -->
+  <mat-card *ngIf="!isEditing && userProfile" class="profile-details">
+    <mat-card-header>
+      <mat-card-title>Account Information</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <mat-list-item>
+          <mat-icon matListItemIcon>person</mat-icon>
+          <div matListItemTitle>Name</div>
+          <div matListItemLine>{{ userProfile.name }}</div>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
+        <mat-list-item>
+          <mat-icon matListItemIcon>email</mat-icon>
+          <div matListItemTitle>Email</div>
+          <div matListItemLine>{{ userProfile.email }}</div>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
+        <mat-list-item *ngIf="userProfile.phone">
+          <mat-icon matListItemIcon>phone</mat-icon>
+          <div matListItemTitle>Phone</div>
+          <div matListItemLine>{{ userProfile.phone }}</div>
+        </mat-list-item>
+
+        <mat-divider *ngIf="userProfile.phone"></mat-divider>
+
+        <mat-list-item>
+          <mat-icon matListItemIcon>check_circle</mat-icon>
+          <div matListItemTitle>Status</div>
+          <div matListItemLine>{{ userProfile.status }}</div>
+        </mat-list-item>
+
+        <mat-divider></mat-divider>
+
+        <mat-list-item>
+          <mat-icon matListItemIcon>calendar_today</mat-icon>
+          <div matListItemTitle>Member Since</div>
+          <div matListItemLine>{{ userProfile.createdAt | date: 'mediumDate' }}</div>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Security Section -->
+  <mat-card class="security-card">
+    <mat-card-header>
+      <mat-card-title>Security & Privacy</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="security-items">
+        <div class="security-item">
+          <div>
+            <strong>Password</strong>
+            <p>Last changed: Recently</p>
+          </div>
+          <button mat-raised-button (click)="changePassword()">
+            <mat-icon>lock</mat-icon>
+            Change Password
+          </button>
+        </div>
+
+        <div class="security-item">
+          <div>
+            <strong>Two-Factor Authentication</strong>
+            <p>Add an extra layer of security</p>
+          </div>
+          <button mat-raised-button color="accent" (click)="enable2FA()">
+            <mat-icon>security</mat-icon>
+            Enable 2FA
+          </button>
+        </div>
+
+        <div class="security-item">
+          <div>
+            <strong>Active Sessions</strong>
+            <p>1 active session</p>
+          </div>
+          <button mat-raised-button>
+            <mat-icon>logout</mat-icon>
+            Sign Out All
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

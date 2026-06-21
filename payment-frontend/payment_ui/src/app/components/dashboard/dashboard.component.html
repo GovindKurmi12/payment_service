@@ -1,0 +1,123 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <div>
+      <h1>Welcome Back, {{ currentUser?.userName || 'User' }}!</h1>
+      <p class="subtitle">Here's your financial overview</p>
+    </div>
+    <div class="header-time">
+      {{ currentDate | date: 'EEEE, MMMM d, y' }}
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions-section">
+    <h2>Quick Actions</h2>
+    <div class="quick-actions-grid">
+      <button
+        *ngFor="let action of quickActions"
+        mat-raised-button
+        color="primary"
+        [routerLink]="action.route"
+        class="action-button"
+      >
+        <mat-icon>{{ action.icon }}</mat-icon>
+        <span>{{ action.label }}</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Key Metrics -->
+  <div class="metrics-section">
+    <h2>Your Metrics</h2>
+    <mat-grid-list cols="4" rowHeight="150px" class="metrics-grid">
+      <!-- Total Transactions -->
+      <mat-grid-tile>
+        <mat-card class="metric-card" color="primary">
+          <mat-card-content>
+            <div class="metric-value">{{ analytics.totalTransactions }}</div>
+            <div class="metric-label">Total Transactions</div>
+            <mat-icon class="metric-icon">payment</mat-icon>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+
+      <!-- Total Amount -->
+      <mat-grid-tile>
+        <mat-card class="metric-card" color="accent">
+          <mat-card-content>
+            <div class="metric-value">{{ analytics.totalAmount | currency }}</div>
+            <div class="metric-label">Total Amount</div>
+            <mat-icon class="metric-icon">money</mat-icon>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+
+      <!-- Success Rate -->
+      <mat-grid-tile>
+        <mat-card class="metric-card success">
+          <mat-card-content>
+            <div class="metric-value">{{ analytics.successRate }}%</div>
+            <div class="metric-label">Success Rate</div>
+            <mat-progress-bar mode="determinate" [value]="analytics.successRate"></mat-progress-bar>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+
+      <!-- Average Amount -->
+      <mat-grid-tile>
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <div class="metric-value">{{ analytics.averageTransactionAmount | currency }}</div>
+            <div class="metric-label">Avg Transaction</div>
+            <mat-icon class="metric-icon">trending_up</mat-icon>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list>
+  </div>
+
+  <!-- Recent Transactions -->
+  <div class="recent-transactions-section">
+    <div class="section-header">
+      <h2>Recent Transactions</h2>
+      <a routerLink="/payments/history">View All</a>
+    </div>
+
+    <mat-card *ngIf="recentTransactions.length > 0" class="transactions-card">
+      <mat-card-content>
+        <table class="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Recipient</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let transaction of recentTransactions" [ngClass]="getStatusClass(transaction.status)">
+              <td>{{ transaction.createdAt | date: 'short' }}</td>
+              <td>{{ transaction.recipientAccount }}</td>
+              <td>{{ transaction.amount | currency }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(transaction.status)">
+                  {{ transaction.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="recentTransactions.length === 0" class="empty-state">
+      <mat-card-content>
+        <mat-icon>inbox</mat-icon>
+        <p>No recent transactions</p>
+        <button mat-raised-button color="primary" routerLink="/payments/send">
+          Send Your First Payment
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

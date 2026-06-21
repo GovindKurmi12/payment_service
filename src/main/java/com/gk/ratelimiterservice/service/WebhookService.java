@@ -5,7 +5,6 @@ import com.gk.ratelimiterservice.entity.PaymentWebhook;
 import com.gk.ratelimiterservice.repository.PaymentWebhookRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,11 +18,9 @@ import java.util.Map;
 public class WebhookService {
 
     private final PaymentWebhookRepository webhookRepository;
-    private final RestTemplate restTemplate;
 
-    public WebhookService(PaymentWebhookRepository webhookRepository, RestTemplate restTemplate) {
+    public WebhookService(PaymentWebhookRepository webhookRepository) {
         this.webhookRepository = webhookRepository;
-        this.restTemplate = restTemplate;
     }
 
     /**

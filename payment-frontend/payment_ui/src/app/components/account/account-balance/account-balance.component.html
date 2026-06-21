@@ -1,0 +1,87 @@
+<div class="account-balance-container">
+  <mat-card class="query-card">
+    <mat-card-header>
+      <div mat-card-avatar class="header-avatar">
+        <mat-icon>account_balance_wallet</mat-icon>
+      </div>
+      <mat-card-title>Check Balance</mat-card-title>
+      <mat-card-subtitle>View your account balance</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="balanceForm" (ngSubmit)="checkBalance()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Account Number</mat-label>
+          <input matInput formControlName="accountNumber" placeholder="Enter account number">
+          <mat-error *ngIf="balanceForm.get('accountNumber')?.hasError('required')">
+            Account number is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="form-actions">
+          <button
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="isLoading"
+            class="check-button"
+          >
+            <mat-icon *ngIf="!isLoading">search</mat-icon>
+            {{ isLoading ? 'Checking...' : 'Check Balance' }}
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Balance Display -->
+  <mat-card *ngIf="balance" class="balance-card">
+    <mat-card-header>
+      <mat-card-title>Account Details</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="balance-display">
+        <div class="balance-item">
+          <span class="label">Account Number</span>
+          <span class="value">{{ balance.accountNumber }}</span>
+        </div>
+        <div class="balance-item large">
+          <span class="label">Current Balance</span>
+          <span class="value amount">{{ balance.balance | currency }}</span>
+        </div>
+        <div class="balance-item">
+          <span class="label">Currency</span>
+          <span class="value">{{ balance.currency }}</span>
+        </div>
+        <div class="balance-item">
+          <span class="label">Last Updated</span>
+          <span class="value">{{ balance.lastUpdated | date: 'medium' }}</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button mat-raised-button color="primary">
+          <mat-icon>add_circle</mat-icon>
+          Add Funds
+        </button>
+        <button mat-raised-button routerLink="/payments/send">
+          <mat-icon>send</mat-icon>
+          Send Payment
+        </button>
+        <button mat-raised-button routerLink="/account/transfer">
+          <mat-icon>compare_arrows</mat-icon>
+          Transfer
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Empty State -->
+  <mat-card *ngIf="!balance && !isLoading" class="empty-state-card">
+    <mat-card-content>
+      <mat-icon>inbox</mat-icon>
+      <p>Enter your account number to check balance</p>
+    </mat-card-content>
+  </mat-card>
+</div>

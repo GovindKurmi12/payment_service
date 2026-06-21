@@ -1,0 +1,143 @@
+<div class="analytics-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <div mat-card-avatar class="header-avatar">
+        <mat-icon>analytics</mat-icon>
+      </div>
+      <mat-card-title>Analytics Dashboard</mat-card-title>
+      <mat-card-subtitle>Your detailed payment analytics</mat-card-subtitle>
+      <div class="header-action">
+        <button mat-raised-button color="primary" (click)="downloadReport()">
+          <mat-icon>download</mat-icon>
+          Download Report
+        </button>
+      </div>
+    </mat-card-header>
+  </mat-card>
+
+  <mat-tab-group class="analytics-tabs">
+    <!-- User Analytics Tab -->
+    <mat-tab label="My Analytics">
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">person</mat-icon>
+        <span>My Analytics</span>
+      </ng-template>
+
+      <div class="tab-content">
+        <!-- Key Metrics -->
+        <h2>Key Metrics</h2>
+        <div class="metrics-grid">
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ userAnalytics.totalTransactions }}</div>
+              <div class="metric-label">Total Transactions</div>
+              <mat-icon>payment</mat-icon>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ userAnalytics.totalAmount | currency }}</div>
+              <div class="metric-label">Total Amount</div>
+              <mat-icon>money</mat-icon>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ userAnalytics.successRate }}%</div>
+              <div class="metric-label">Success Rate</div>
+              <mat-progress-bar mode="determinate" [value]="userAnalytics.successRate"></mat-progress-bar>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ userAnalytics.averageTransactionAmount | currency }}</div>
+              <div class="metric-label">Avg Transaction</div>
+              <mat-icon>trending_up</mat-icon>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Transaction Status Breakdown -->
+        <h2>Transaction Status Breakdown</h2>
+        <mat-card class="breakdown-card">
+          <mat-card-content>
+            <div class="status-breakdown">
+              <div *ngFor="let entry of userAnalyticsEntries" class="status-item">
+                <div class="status-label">
+                  <span class="status-dot" [style.background-color]="getStatusColor(entry.status)"></span>
+                  <span>{{ entry.status }}</span>
+                </div>
+                <div class="status-value">{{ entry.count }} transactions</div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+
+    <!-- Global Analytics Tab -->
+    <mat-tab label="Global Analytics">
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">public</mat-icon>
+        <span>Global Analytics</span>
+      </ng-template>
+
+      <div class="tab-content">
+        <!-- Key Metrics -->
+        <h2>System Overview</h2>
+        <div class="metrics-grid">
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ globalAnalytics.totalTransactions }}</div>
+              <div class="metric-label">Total Transactions</div>
+              <mat-icon>payment</mat-icon>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ globalAnalytics.totalAmount | currency }}</div>
+              <div class="metric-label">Total Amount</div>
+              <mat-icon>money</mat-icon>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ globalAnalytics.successRate }}%</div>
+              <div class="metric-label">Success Rate</div>
+              <mat-progress-bar mode="determinate" [value]="globalAnalytics.successRate"></mat-progress-bar>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="metric-card">
+            <mat-card-content>
+              <div class="metric-value">{{ globalAnalytics.averageTransactionAmount | currency }}</div>
+              <div class="metric-label">Avg Transaction</div>
+              <mat-icon>trending_up</mat-icon>
+            </mat-card-content>
+          </mat-card>
+        </div>
+
+        <!-- Transaction Status Breakdown -->
+        <h2>Global Status Distribution</h2>
+        <mat-card class="breakdown-card">
+          <mat-card-content>
+            <div class="status-breakdown">
+              <div *ngFor="let entry of globalAnalyticsEntries" class="status-item">
+                <div class="status-label">
+                  <span class="status-dot" [style.background-color]="getStatusColor(entry.status)"></span>
+                  <span>{{ entry.status }}</span>
+                </div>
+                <div class="status-value">{{ entry.count }} transactions</div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
